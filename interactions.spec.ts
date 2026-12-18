@@ -1,0 +1,51 @@
+import { expect, test } from '@playwright/test';
+
+test('separates tabs and relationship controls and keeps the graph interactive', async ({ page }) => {
+  await page.goto('/');
+  const network = page.getByRole('tab', { name: 'Core network' });
+  await expect(network).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(page.getByLabel('Zoom level')).toHaveText('130%');
+  const graph = page.getByRole('group', { name: 'Interactive AI financing network' });
+  await graph.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(graph.locator('.ai-camera')).not.toHaveAttribute('transform', /translate\(0 0\)/);
+  await page.getByRole('button', { name: 'Fit graph' }).click();
+  await expect(page.getByLabel('Zoom level')).toHaveText('100%');
+  await page.getByRole('checkbox', { name: 'Investments' }).check();
+  await expect(page.getByRole('checkbox', { name: 'Commercial & other deals' })).not.toBeChecked();
+  await page.getByRole('button', { name: 'Next graph page' }).click();
+  await expect(page.getByRole('button', { name: 'Previous graph page' })).toBeEnabled();
+  await network.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', { name: 'More labs' })).toBeFocused();
+  await page.getByRole('button', { name: 'Moonshot AI', exact: true }).click();
+  const stake = graph.getByRole('button', { name: 'Alibaba to Moonshot AI: 36% (FY2024)' });
+  await expect(stake).toBeVisible();
+  await stake.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('region', { name: 'Selection details' })).toContainText('not a current holding');
+});
+
+test('shows company ownership and searches historical relationships', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await page.getByRole('tab', { name: 'Company-owned labs' }).click();
+  await expect(page.getByText('Google DeepMind', { exact: true })).toBeVisible();
+  await page.getByText('World Labs', { exact: true }).click();
+  await expect(page.getByText(/acquisition of all World Labs equity/)).toBeVisible();
+  await expect(page.getByRole('link', { name: /AMD SEC filing: all equity acquired/ })).toHaveAttribute('target', '_blank');
+  await page.getByRole('tab', { name: 'Investor index' }).click();
+  await expect(page.getByText(/90 sourced relationships across 12 companies/)).toBeVisible();
+  await page.getByRole('button', { name: 'By lab' }).click();
+  const search = page.getByRole('searchbox', { name: 'Search investor or lab' });
+  await search.fill('World Labs');
+  await expect(page.getByText('Historical funding · before AMD acquisition').first()).toBeVisible();
+  await search.fill('no-results-test');
+  await expect(page.getByText(/0 matches/)).toBeVisible();
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(search).toHaveValue('');
+  expect(errors).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => window.innerWidth));
+});
