@@ -18,7 +18,7 @@ export function App() {
     e.preventDefault();setPage(views[next].id);document.getElementById(`ai-tab-${views[next].id}`)?.focus();
   };
   return <Page>
-    <PageHeader title="How AI financing loops back" fact="Dec 18, 2026 · selected labs and deals" intro="Explore who builds AI in-house and how investments and commercial deals connect independent labs."/>
+    <PageHeader title="How AI financing loops back" fact="Dec 21, 2026 · selected labs and deals" intro="Explore who builds AI in-house and how investments and commercial deals connect independent labs."/>
     <Section title="Explore the network">
       <div className="ai-main-tabs" role="tablist" aria-label="Explore AI financing">
         {views.map((v,i)=><button key={v.id} type="button" role="tab" id={`ai-tab-${v.id}`} aria-controls={`ai-panel-${v.id}`} aria-selected={page===v.id} tabIndex={page===v.id?0:-1} onKeyDown={e=>nav(e,i)} onClick={()=>setPage(v.id)}>{v.title}</button>)}

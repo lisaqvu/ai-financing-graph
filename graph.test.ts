@@ -28,8 +28,8 @@ test('edges have distinct IDs, known endpoints, and bounded ownership weights', 
     else assert.equal(edge.pct, undefined, edge.id);
   }
   const indexed = records.filter(r => r.kind === 'equity' || r.kind === 'investment');
-  assert.equal(new Set(indexed.map(r => `${r.from}:${r.to}`)).size, 90);
-  assert.equal(new Set(indexed.map(r => r.to)).size, 12);
+  assert.equal(new Set(indexed.map(r => `${r.from}:${r.to}`)).size, 96);
+  assert.equal(new Set(indexed.map(r => r.to)).size, 13);
 });
 
 test('corrected ownership and historical snapshots remain distinct', () => {
@@ -55,4 +55,12 @@ test('focus layout fits all plotted nodes on both sizes', () => {
       }
     }
   }
+});
+
+test('Desert Ant seed investors do not imply ownership or a valuation', () => {
+  const round = labRelations.filter(r => r.to === 'desertant');
+  assert.equal(nodes.desertant.b, null);
+  assert.equal(round.length, 6);
+  assert.equal(round.filter(r => r.label === 'Seed co-lead').length, 2);
+  assert.ok(round.every(r => r.kind === 'investment' && r.pct === undefined && r.refs.includes('desertseed')));
 });

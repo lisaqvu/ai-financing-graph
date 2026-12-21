@@ -1,6 +1,6 @@
 # How AI financing loops back
 
-An interactive map of selected AI labs, their investors, and commercial ties. The data is a snapshot as of December 18, 2026, not a live cap table. Each record links to its sources and describes what was disclosed, when, and by whom.
+An interactive map of selected AI labs, their investors, and commercial ties. The data is a snapshot as of December 21, 2026, not a live cap table. Each record links to its sources and describes what was disclosed, when, and by whom.
 
 ## Run locally
 

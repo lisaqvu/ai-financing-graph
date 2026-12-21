@@ -32,6 +32,8 @@ ref('deepdec','Reuters via Investing.com: later round and IPO target','https://w
 ref('deepvehicles','Yicai: November registry changes and indirect holders','https://www.yicaiglobal.com/news/chinas-deepseek-adds-multiple-industrial-financial-investors-in-new-fundraiser');
 ref('hkailabs','HKEX: MiniMax and Zhipu public listings','https://www.hkexgroup.com/Media-Centre/Insight/Insight/2026/Johnson-Chui/AI-IPOs-Drive-a-Strong-Start-to-2026?sc_lang=en');
 
+ref('desertseed','Desert Ant Labs: December 2026 seed round','https://desertant.com/blog/21m-seed-round');
+
 type CompanyLab={id:string;parent:string;name:string;tag:string;why:string;detail:string;refs:string[]};
 export const companyLabs:CompanyLab[]=[
   {id:'deepmind',parent:'Alphabet / Google',name:'Google DeepMind',tag:'Combined research unit',why:'Gemini and AI research',detail:'Google acquired the original DeepMind in 2014, then combined it with Google Brain in April 2023 to form the broader Google DeepMind research unit. A UK register entry for DeepMind Technologies Ltd. covers that legal entity, not the whole combined lab. No separate lab stake or valuation is plotted.',refs:['dm2023','dmabout','dmacquired','dmregister']},
@@ -48,11 +50,12 @@ export const acquiredLabs:CompanyLab[]=[
   {id:'xai',parent:'SpaceX',name:'xAI',tag:'Wholly owned subsidiary',why:'Grok and AI infrastructure',detail:'SpaceX says the February 2, 2026 merger closed and X.AI Holdings became its wholly owned subsidiary (100%). This is ownership of the acquired company, not an ownership percentage for an internal team. SpaceX’s market cap is not an xAI valuation.',refs:['spcxmergers','spcxai']},
 ];
 
-export const moreLabIds=['deepseek','moonshot'];
+export const moreLabIds=['deepseek','moonshot','desertant'];
 const privateLab=(id:string,name:string,short:string,basis:string,refs:string[])=>{nodes[id]={name,short,b:null,kind:'unknown',x:0,y:0,basis,refs};};
 privateLab('deepseek','DeepSeek','DeepSeek','Investor filings imply an equity value of about $52B for the June 2026 transaction, Reuters calculated in July. Reuters later reported a closed October round at over $90B and a separate $250B IPO target. The implied mark, reported later financing and IPO target are not used to size the circle.', ['deepjuly','deepdec']);
 privateLab('moonshot','Moonshot AI','Moonshot AI','Developer of Kimi. Bloomberg reported an October 2026 private round closed at about $50B. The company did not confirm that valuation in the sources reviewed, so it is not used to size the circle.', ['moonbb','moonreuters']);
 privateLab('worldlabs','World Labs','World Labs','AMD acquired all of World Labs on Nov 13, 2026. The preceding $1B February round was funding, not a valuation.', ['amdworld8k','worldissuer','worldpress']);
+privateLab('desertant','Desert Ant Labs','Desert Ant','Builds specialized on-device models for audio, vision and text. The company announced a €21M seed round on Dec 21, 2026, co-led by Plural and Relentless. The €21M is the round total, not a valuation. No valuation was disclosed.', ['desertseed']);
 const unpriced=(id:string,name:string,refs:string[],short?:string)=>{nodes[id]={name,short,b:null,x:0,y:0,kind:'unknown',basis:'No standalone valuation is plotted for this backer.',refs};};
 unpriced('alibaba','Alibaba',['moonsec']);
 unpriced('tencent','Tencent',['moonreuters','deepvehicles']);
@@ -62,9 +65,13 @@ unpriced('anhui','Anhui Korrun',['deepjuly'],'Korrun');
 unpriced('jiuan','Jiuan Medical',['deepjuly']);
 unpriced('autodesk','Autodesk',['worldadsk']);
 unpriced('sea','Sea Limited',['worldissuer']);
-export const moreBackerIds=['alibaba','tencent','meituan','chinamo','anhui','jiuan','autodesk','sea'];
+const desertBackers=[['plural','Plural','co-led'],['relentless','Relentless','co-led'],['speedinvest','Speedinvest','participated in'],['nphard','NP-Hard Ventures','participated in'],['tqventures','TQ Ventures','participated in'],['pointnine','Point Nine','participated in']] as const;
+for(const [id,name] of desertBackers)unpriced(id,name,['desertseed']);
+export const desertBackerIds=desertBackers.map(([id])=>id);
+export const moreBackerIds=['alibaba','tencent','meituan','chinamo','anhui','jiuan','autodesk','sea',...desertBackerIds];
 const invested=(from:string,to:string,label:string,detail:string,refs:string[],channel?:string):Relation=>({id:`more-${from}-${to}`,from,to,kind:'investment',label,detail,refs,channel});
 export const moreLabRelations:Relation[]=[
+  ...desertBackers.map(([id,name,role])=>invested(id,'desertant',role==='co-led'?'Seed co-lead':'Seed participation',`${name} ${role} Desert Ant Labs’ €21M seed round announced Dec 21, 2026. The company did not disclose individual checks or stakes.`,['desertseed'])),
   {id:'more-alibaba-moonshot',from:'alibaba',to:'moonshot',kind:'equity',pct:36,label:'36%',graphDate:'FY2024',labelOffset:[31,-12],detail:'Alibaba reported it invested $800M for approximately 36% equity interest in fiscal 2024. This is the percentage originally acquired, not a current holding; subsequent financing may have changed the denominator.',refs:['moonsec']},
   invested('tencent','moonshot','Prior investor','Reuters names Tencent among Moonshot’s investors as of its September 2026 report; no total stake was verified. The report does not establish Tencent’s participation in the October round.',['moonreuters']),
   invested('meituan','moonshot','May 2026 financing','A fundraising document seen by Reuters names Meituan in Moonshot’s May 2026 raise. Its total ownership was not disclosed.',['moonreuters']),

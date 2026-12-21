@@ -4,11 +4,11 @@ import {nodes} from './data';
 import {acquiredLabFundings,coreOther,equity,historicalEquity,labRelations} from './network';
 import type {Relation} from './network';
 import {auditLeads} from './audit';
-import {moreLabLeads} from './expanded';
+import {desertBackerIds,moreLabLeads} from './expanded';
 import {citations} from './KnowledgeGraph';
 
 const confirmed=[...equity,historicalEquity,...coreOther,...labRelations,...acquiredLabFundings].filter(r=>r.kind==='investment'||r.kind==='equity');
-const firms=new Set(['a16z','sequoia','radical','khosla','lightspeed','mgx','nttvc','dtcp','oaf','accel','kleiner','doerr','dst','svangel','nfdg','gsam','blackstone']);
+const firms=new Set(['a16z','sequoia','radical','khosla','lightspeed','mgx','nttvc','dtcp','oaf','accel','kleiner','doerr','dst','svangel','nfdg','gsam','blackstone',...desertBackerIds]);
 const coreAlias:Record<string,string>={alphabet:'google google cloud google llc',nvidia:'nvda',amazon:'aws amazon web services',microsoft:'azure msft',salesforce:'crm salesforce ventures',amd:'amd ventures',northzone:'vc',tsmc:'tsmc partners taiwan semiconductor',telekom:'T.Capital Tech Fund',skt:'sktvc skt',bell:'bce bell ventures',oracle:'oci',schwarz:'lidl kaufland schwarz digits',aramco:'prosperity7 ventures',samsung:'samsung electronics',js:'jane street'};
 const labelFor=(r:Relation)=>r.to==='worldlabs'?'Historical funding · before AMD acquisition':r.kind==='equity'?'Dated ownership snapshot':r.id==='js-cw'?'Confirmed stock and warrants':r.id==='oa-cwstock'?'Confirmed shares issued under a contract':'Confirmed backing · total stake unverified';
 const sponsor=(r:Relation)=>r.channel??({salesforce:'Salesforce Ventures',tsmc:'TSMC Partners, Ltd.',amd:r.to==='cohere'?'AMD Ventures':'',telekom:'T.Capital Tech Fund',alphabet:r.to==='anthropic'?'Google LLC':undefined,softbank:'SoftBank Vision Fund 2'} as Record<string,string|undefined>)[r.from];

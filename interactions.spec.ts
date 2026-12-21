@@ -37,11 +37,15 @@ test('shows company ownership and searches historical relationships', async ({ p
   await expect(page.getByText(/acquisition of all World Labs equity/)).toBeVisible();
   await expect(page.getByRole('link', { name: /AMD SEC filing: all equity acquired/ })).toHaveAttribute('target', '_blank');
   await page.getByRole('tab', { name: 'Investor index' }).click();
-  await expect(page.getByText(/90 sourced relationships across 12 companies/)).toBeVisible();
+  await expect(page.getByText(/96 sourced relationships across 13 companies/)).toBeVisible();
   await page.getByRole('button', { name: 'By lab' }).click();
   const search = page.getByRole('searchbox', { name: 'Search investor or lab' });
   await search.fill('World Labs');
   await expect(page.getByText('Historical funding · before AMD acquisition').first()).toBeVisible();
+  await search.fill('Desert Ant Labs');
+  await expect(page.getByRole('heading', { name: 'Plural · Seed co-lead' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Relentless · Seed co-lead' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Desert Ant Labs: December 2026 seed round' }).first()).toHaveAttribute('href', 'https://desertant.com/blog/21m-seed-round');
   await search.fill('no-results-test');
   await expect(page.getByText(/0 matches/)).toBeVisible();
   await page.getByRole('button', { name: 'Clear search' }).click();
